@@ -15,6 +15,9 @@ def build(bld):
 	if env.COMPILER_CC == 'msvc':
 		env.CFLAGS = [flag for flag in env.CFLAGS if flag != '/TP']
 		env.append_unique('CFLAGS', ['/TC'])
+	else:
+		env.CFLAGS = [flag for flag in env.CFLAGS if flag != '-ffast-math']
+		env.append_unique('CFLAGS', ['-fno-fast-math'])
 
 	source = [
 		# CELT
